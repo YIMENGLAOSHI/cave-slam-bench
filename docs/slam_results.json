@@ -1,0 +1,63 @@
+{
+  "preregistered": {
+    "j1_ate_m_per_100m": 0.5,
+    "j2_completeness": 0.5,
+    "cover_radius_m": 0.25
+  },
+  "rows": [
+    {
+      "featured": true,
+      "rotate": true,
+      "n_scans": 50,
+      "trajectory_m": 98.0,
+      "ate_rmse_m": 3.901,
+      "ate_m_per_100m": 3.98,
+      "end_drift_m_per_100m": 7.216,
+      "map_completeness": 0.73,
+      "cloud_points": 17745,
+      "j1_pass": false,
+      "j2_pass": true
+    },
+    {
+      "featured": true,
+      "rotate": false,
+      "n_scans": 50,
+      "trajectory_m": 98.0,
+      "ate_rmse_m": 3.901,
+      "ate_m_per_100m": 3.98,
+      "end_drift_m_per_100m": 7.216,
+      "map_completeness": 0.243,
+      "cloud_points": 5915,
+      "j1_pass": false,
+      "j2_pass": false
+    },
+    {
+      "featured": false,
+      "rotate": true,
+      "n_scans": 50,
+      "trajectory_m": 98.0,
+      "ate_rmse_m": 47.374,
+      "ate_m_per_100m": 48.329,
+      "end_drift_m_per_100m": 81.309,
+      "map_completeness": 0.775,
+      "cloud_points": 17571,
+      "j1_pass": false,
+      "j2_pass": true
+    },
+    {
+      "featured": false,
+      "rotate": false,
+      "n_scans": 50,
+      "trajectory_m": 98.0,
+      "ate_rmse_m": 47.374,
+      "ate_m_per_100m": 48.329,
+      "end_drift_m_per_100m": 81.309,
+      "map_completeness": 0.25,
+      "cloud_points": 5857,
+      "j1_pass": false,
+      "j2_pass": false
+    }
+  ],
+  "negative_control_C1_degenerate_corridor": true,
+  "negative_control_C2_no_rotate": true
+}

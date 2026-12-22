@@ -1,0 +1,5 @@
+﻿run_id,date,segment_id,feature_level,rotation_on,loop_closure_on,speed_mps,trajectory_m,ate_rmse_m,ate_m_per_100m,end_drift_m_per_100m,completeness,gt_type,operator,notes
+T3-001,2026-12-22,seg-A,featured,1,1,0.4,100,,, , ,total_station,,example-row
+T3-002,2026-12-22,seg-A,featured,0,1,0.4,100,,, , ,total_station,,no-tilt-control
+T3-003,2026-12-22,seg-B,plain,1,1,0.4,100,,, , ,total_station,,degenerate-corridor
+T3-004,2026-12-22,seg-A,featured,1,0,0.4,100,,, , ,total_station,,loop-closure-off-baseline
