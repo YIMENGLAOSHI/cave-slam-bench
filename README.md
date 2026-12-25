@@ -1,5 +1,9 @@
 # cave-slam-bench
 
+> [!NOTE]
+> **📌 仓库状态** · 🟢 活跃 · `Python` · 最近推送 2026-12-24 · 提交历史见 [commits](https://github.com/YIMENGLAOSHI/cave-slam-bench/commits/main) · **research-os 方法与执行线**
+> 🏠 [账户主页](https://github.com/YIMENGLAOSHI) ｜ 🗂 [全目录 garden-index](https://github.com/YIMENGLAOSHI/garden-index) ｜ 📜 [运营登记 garden-registry](https://github.com/YIMENGLAOSHI/garden-registry)
+
 **地下 2D LiDAR SLAM 基准（合成隧道版）** · scouting 03 执行仓 · G2 集成缺口
 
 零第三方依赖、seed 固定逐位可复现的合成隧道基准，量化两件事：
