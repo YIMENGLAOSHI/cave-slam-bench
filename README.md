@@ -59,3 +59,28 @@ python tools/_diag5.py                  # 逐步诊断
 - J1 需要**带回环的完整 SLAM 栈**，不能只带扫帧匹配
 - 旋转累积有效 → 云台俯仰扫描值得做
 - 无特征长巷必须额外传感（轮速计/IMU/绳编码器）
+
+
+## 接 VehicleIR 观测契约（实施方案 §5.1 第 4 条）
+
+| 文件 | 作用 |
+|---|---|
+| `vehicleir_export.py` | 基准结果行 → VehicleIR `vehicle_observation` v0.3 消息 |
+| `datasets.json` | 四类场景数据集登记（版本/许可/缺口）+ 七项必备指标状态 |
+| `tests/test_vehicleir_export.py` | 协方差诚实性等 8 项回归锁 |
+| `tests/test_dataset_registry.py` | 登记表纪律 6 项（缺项必须显式 MISSING） |
+
+两条硬性纪律，都有测试钉住：
+
+1. **协方差由实测误差推得，绝不填零。** `σ² = ATE_rmse²`；`ate_rmse_m` 缺失/为 0/
+   判据未跑 → `ExportRefused`。零协方差等于声称完全精确，VehicleIR 观测门禁会直接拒收，
+   所以本仓在导出侧就先拒绝，而不是把脏数据推给下游。
+2. **预注册判据不过 → health 降级。** J1（ATE 阈值）当前实测 **3.98 vs 预注册 0.5 → 未通过**，
+   因此导出的消息一律 `health.status = degraded`：有输出不等于可用。
+
+耦合方式只走契约名/版本（`vehicle-universal-ir/contract-card` + `observation v0.3`），
+不 import 对方模块路径——测试里有一条专门断言这一点。
+
+**当前缺口（`datasets.json` 已逐项标 MISSING，不藏着）**：
+RPE、重定位成功率、运行时间、内存峰值四项指标未采集；
+真实隧道 / 城市道路 / 地下停车场三类数据未获得，故"融合优于单 LiDAR"之类说法在本仓无依据。

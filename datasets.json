@@ -1,0 +1,73 @@
+{
+  "$comment": "数据集与指标登记表（实施方案 §5.1 第 1、2 条）。纪律：未核实/未测量一律写 UNKNOWN / MISSING，不得留空、不得默认宽松许可、不得用别的指标冒充。",
+  "registry_version": "1.0",
+  "updated": "2026-12-25",
+  "datasets": [
+    {
+      "id": "synthetic_tunnel_v1",
+      "kind": "synthetic_tunnel",
+      "version": "seed=20261224, generator docs/slam_results.json",
+      "license_status": "OWN_SYNTHETIC",
+      "acquisition": "本仓合成（零第三方依赖，逐位可复现）",
+      "usable_for": ["里程计漂移对照", "扫描匹配回归"],
+      "not_usable_for": ["绝对精度声称", "真实隧道泛化结论"],
+      "warning": "合成数据。ATE/RPE 数值刻画的是本实现的一致性，不是任何真实隧道的定位精度。"
+    },
+    {
+      "id": "real_tunnel",
+      "kind": "real_tunnel",
+      "version": "UNKNOWN",
+      "license_status": "UNKNOWN",
+      "acquisition": "未获得",
+      "usable_for": [],
+      "not_usable_for": ["当前一切结论"],
+      "blocking_gap": "无真实隧道数据；文档 1 §5.1 要求'须用真实道路数据和成熟基线对照'，此项未完成"
+    },
+    {
+      "id": "urban_road",
+      "kind": "urban_road",
+      "version": "UNKNOWN",
+      "license_status": "UNKNOWN",
+      "acquisition": "未获得",
+      "usable_for": [],
+      "not_usable_for": ["当前一切结论"],
+      "blocking_gap": "无城市道路数据与授权路径"
+    },
+    {
+      "id": "underground_parking",
+      "kind": "underground_parking",
+      "version": "UNKNOWN",
+      "license_status": "UNKNOWN",
+      "acquisition": "未获得",
+      "usable_for": [],
+      "not_usable_for": ["当前一切结论"],
+      "blocking_gap": "无地下停车场数据；该场景弱特征、多柱、GPS 拒止，与合成隧道分布差异大"
+    }
+  ],
+  "required_metrics": {
+    "$note": "实施方案 §5.1 第 2 条列出的七项指标，逐项标注当前是否真在生产。",
+    "ate_m": "PRODUCED (ate_rmse_m)",
+    "rpe_deg": "MISSING — 现有实现只报 ATE 与端点漂移，未分段计算 RPE",
+    "drift_per_100m": "PRODUCED (end_drift_m_per_100m)",
+    "relocalization_success_rate": "MISSING — 未做主动重定位实验（丢跟踪后恢复）",
+    "runtime_ms": "MISSING — 未采集逐序列运行时间",
+    "peak_memory": "MISSING — 未采集内存峰值",
+    "failure_rate": "PARTIAL — 仅有 j1/j2 通过率，未定义 tracker 崩溃/发散率"
+  },
+  "fusion_baselines": {
+    "$note": "§5.1 第 3 条要求 GNSS/IMU/轮速/LiDAR 融合对照。",
+    "gnss": "MISSING — 隧道场景 GNSS 拒止，需真实道路数据才能做对照",
+    "imu": "MISSING",
+    "wheel_odometry": "MISSING",
+    "lidar_only": "PRODUCED（当前基准即此）",
+    "note": "在补齐前，任何'融合优于单 LiDAR'的说法在本仓没有依据"
+  },
+  "retention": {
+    "failed_cases_kept": true,
+    "data_split_recorded": "synthetic only; train/test split N/A for odometry ATE",
+    "negative_controls": [
+      "C1 有特征 vs 退化走廊（12.1×）",
+      "C2 允许旋转 vs 禁旋转（完整度 0.73 vs 0.24）"
+    ]
+  }
+}
