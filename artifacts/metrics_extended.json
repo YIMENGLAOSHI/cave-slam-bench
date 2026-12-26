@@ -1,0 +1,96 @@
+{
+ "scope": "SIMULATED_SYNTHETIC_TUNNEL — 合成隧道，非真实隧道数据",
+ "python": "3.12.12",
+ "single_run": {
+  "featured": true,
+  "rotate": true,
+  "n_scans": 50,
+  "trajectory_m": 98.0,
+  "ate_rmse_m": 3.901,
+  "ate_m_per_100m": 3.98,
+  "end_drift_m_per_100m": 7.216,
+  "map_completeness": 0.73,
+  "rpe_1m_trans_m": 0.3951,
+  "rpe_1m_rot_deg": 0.1949,
+  "rpe_pairs": 49,
+  "runtime_ms": 70295.9,
+  "j1_pass": false,
+  "j2_pass": true
+ },
+ "memory": {
+  "n_scans": 12,
+  "peak_heap_kib": 1234.3,
+  "runtime_ms_traced": 30499.5,
+  "note": "tracemalloc 有 3~5 倍开销，故单独用缩减配置测，不与 single_run.runtime_ms 混用"
+ },
+ "relocalization": {
+  "trials": 40,
+  "success": 28,
+  "reloc_basin_success_rate": 0.7,
+  "median_pos_err_m": 0.035,
+  "median_yaw_err_deg": 2.74,
+  "protocol_note": "配准吸引域测试，非全局重定位（无候选搜索层）"
+ },
+ "multi_seed": {
+  "n_runs": 6,
+  "protocol": {
+   "n_scans": 50,
+   "full_config_n_scans": 50
+  },
+  "normalization_warning": "ate_m_per_100m 按 100 m 归一化：缩短 n_scans 会人为放大该值（实测 n_scans=12 时同一 seed 从 3.98 变 29.7），故失败率只在满配下测",
+  "failures": 1,
+  "failure_rate": 0.1667,
+  "divergence_threshold_m_per_100m": 20.0,
+  "runs": [
+   {
+    "seed": 20261226,
+    "n_scans": 50,
+    "ate_m_per_100m": 34.887,
+    "rpe_1m_trans_m": 1.3283,
+    "runtime_ms": 79945.2,
+    "failed": true
+   },
+   {
+    "seed": 20261227,
+    "n_scans": 50,
+    "ate_m_per_100m": 17.894,
+    "rpe_1m_trans_m": 0.8535,
+    "runtime_ms": 74507.8,
+    "failed": false
+   },
+   {
+    "seed": 20261228,
+    "n_scans": 50,
+    "ate_m_per_100m": 6.2,
+    "rpe_1m_trans_m": 0.5531,
+    "runtime_ms": 72034.6,
+    "failed": false
+   },
+   {
+    "seed": 20261229,
+    "n_scans": 50,
+    "ate_m_per_100m": 16.527,
+    "rpe_1m_trans_m": 0.7959,
+    "runtime_ms": 73518.0,
+    "failed": false
+   },
+   {
+    "seed": 20261230,
+    "n_scans": 50,
+    "ate_m_per_100m": 6.387,
+    "rpe_1m_trans_m": 0.56,
+    "runtime_ms": 71846.9,
+    "failed": false
+   },
+   {
+    "seed": 20261231,
+    "n_scans": 50,
+    "ate_m_per_100m": 5.124,
+    "rpe_1m_trans_m": 0.5352,
+    "runtime_ms": 71397.0,
+    "failed": false
+   }
+  ],
+  "note_small_n": "n=6 时二项置信区间很宽（1/6 的 95% 区间约 0.4%~64%），只能说明‘单一种子基线不具代表性’，不能当产品失效率"
+ }
+}

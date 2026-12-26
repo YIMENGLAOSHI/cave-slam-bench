@@ -68,7 +68,8 @@ python tools/_diag5.py                  # 逐步诊断
 | `vehicleir_export.py` | 基准结果行 → VehicleIR `vehicle_observation` v0.3 消息 |
 | `datasets.json` | 四类场景数据集登记（版本/许可/缺口）+ 七项必备指标状态 |
 | `tests/test_vehicleir_export.py` | 协方差诚实性等 8 项回归锁 |
-| `tests/test_dataset_registry.py` | 登记表纪律 6 项（缺项必须显式 MISSING） |
+| `tests/test_dataset_registry.py` | 登记表纪律 6 项（缺项必须显式 MISSING，状态词合法） |
+| `tools/slam_metrics.py` + `tests/test_slam_metrics.py` | 四项补齐指标 + 12 项协议锁（含 4 条变异对照） |
 
 两条硬性纪律，都有测试钉住：
 
@@ -81,6 +82,21 @@ python tools/_diag5.py                  # 逐步诊断
 耦合方式只走契约名/版本（`vehicle-universal-ir/contract-card` + `observation v0.3`），
 不 import 对方模块路径——测试里有一条专门断言这一点。
 
-**当前缺口（`datasets.json` 已逐项标 MISSING，不藏着）**：
-RPE、重定位成功率、运行时间、内存峰值四项指标未采集；
+**指标补齐（2026-12-26）**：`tools/slam_metrics.py` 把原先标 MISSING 的四项变成实测值，
+工件在 `artifacts/metrics_extended.json`，登记表逐项写清**协议限制**（不写裸 PRODUCED）：
+
+| 指标 | 实测 | 限制（写进登记表，不许省略） |
+|---|---|---|
+| RPE | 0.3951 m / 0.1949°（49 段对，1 m 段） | SE(2) 相对位姿误差，非逐帧差分 |
+| 配准吸引域成功率 | 0.70（28/40） | **不是全局重定位**——无先验候选搜索未实现，不得引用为重定位能力 |
+| 运行时间 | 70.3 s @ n_scans=50 | 本机单线程固定种子，非跨机可比 |
+| 内存峰值 | 1234.3 KiB | 在 n_scans=12 缩减配置下测（tracemalloc 自身 3~5 倍开销），与上一行不同配置不可并列 |
+
+顺带挖出一个不能藏的结论：**满配 6 个种子里 1 个发散（0.1667），而已发布基线用的默认种子
+3.98 m/100m 恰好是这 6 个里最好的一个**（其余 5.12 / 6.20 / 6.39 / 16.53 / 17.89 / 34.89）。
+所以单种子基线偏乐观；n=6 的二项区间很宽，只能说"基线不具代表性"，不是产品失效率。
+另外踩过一个坑并写进登记表：缩短轨迹测失败率是无效的——`ate_m_per_100m` 按 100 m 归一化，
+`n_scans=12` 时同一 seed 从 3.98 变 29.7，那测的是归一化而不是鲁棒性。
+
+**剩余缺口**：
 真实隧道 / 城市道路 / 地下停车场三类数据未获得，故"融合优于单 LiDAR"之类说法在本仓无依据。

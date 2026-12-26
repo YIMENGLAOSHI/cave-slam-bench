@@ -9,8 +9,14 @@
       "version": "seed=20261224, generator docs/slam_results.json",
       "license_status": "OWN_SYNTHETIC",
       "acquisition": "本仓合成（零第三方依赖，逐位可复现）",
-      "usable_for": ["里程计漂移对照", "扫描匹配回归"],
-      "not_usable_for": ["绝对精度声称", "真实隧道泛化结论"],
+      "usable_for": [
+        "里程计漂移对照",
+        "扫描匹配回归"
+      ],
+      "not_usable_for": [
+        "绝对精度声称",
+        "真实隧道泛化结论"
+      ],
       "warning": "合成数据。ATE/RPE 数值刻画的是本实现的一致性，不是任何真实隧道的定位精度。"
     },
     {
@@ -20,7 +26,9 @@
       "license_status": "UNKNOWN",
       "acquisition": "未获得",
       "usable_for": [],
-      "not_usable_for": ["当前一切结论"],
+      "not_usable_for": [
+        "当前一切结论"
+      ],
       "blocking_gap": "无真实隧道数据；文档 1 §5.1 要求'须用真实道路数据和成熟基线对照'，此项未完成"
     },
     {
@@ -30,7 +38,9 @@
       "license_status": "UNKNOWN",
       "acquisition": "未获得",
       "usable_for": [],
-      "not_usable_for": ["当前一切结论"],
+      "not_usable_for": [
+        "当前一切结论"
+      ],
       "blocking_gap": "无城市道路数据与授权路径"
     },
     {
@@ -40,19 +50,21 @@
       "license_status": "UNKNOWN",
       "acquisition": "未获得",
       "usable_for": [],
-      "not_usable_for": ["当前一切结论"],
+      "not_usable_for": [
+        "当前一切结论"
+      ],
       "blocking_gap": "无地下停车场数据；该场景弱特征、多柱、GPS 拒止，与合成隧道分布差异大"
     }
   ],
   "required_metrics": {
-    "$note": "实施方案 §5.1 第 2 条列出的七项指标，逐项标注当前是否真在生产。",
+    "$note": "实施方案 §5.1 第 2 条列出的七项指标，逐项标注当前是否真在生产。2026-12-26 补齐四项 MISSING：数值来自 tools/slam_metrics.py，可复算（artifact: artifacts/metrics_extended.json，python 3.12.12）。 坑（必须知道）：测失败率**必须满配**——n_scans 缩到 12 时同一 seed 从 3.98 变 29.7（本次实测），因为 ate_m_per_100m 按 100 m 归一化，短轨迹把初帧残差放大，那测的是归一化而不是鲁棒性。",
     "ate_m": "PRODUCED (ate_rmse_m)",
-    "rpe_deg": "MISSING — 现有实现只报 ATE 与端点漂移，未分段计算 RPE",
+    "rpe_deg": "PRODUCED — 满配单跑 RPE(1 m 段) 平移 0.3951 m / 旋转 0.1949°（49 段对）；多种子平移中位数见 failure_rate 项。SE(2) 相对位姿误差，非逐帧差分",
     "drift_per_100m": "PRODUCED (end_drift_m_per_100m)",
-    "relocalization_success_rate": "MISSING — 未做主动重定位实验（丢跟踪后恢复）",
-    "runtime_ms": "MISSING — 未采集逐序列运行时间",
-    "peak_memory": "MISSING — 未采集内存峰值",
-    "failure_rate": "PARTIAL — 仅有 j1/j2 通过率，未定义 tracker 崩溃/发散率"
+    "relocalization_success_rate": "PARTIAL — 已实现的是**配准吸引域**测试：真值加 ±1.2/±0.8 m、±8° 扰动后能否收敛回 0.5 m/5° 内，成功率 0.70（28/40），位置残差中位 0.035 m、航向 2.74°。这不是全局重定位——无先验的候选搜索（描述子/分支定界）本仓未实现，所以不得把该值引用为重定位能力",
+    "runtime_ms": "PRODUCED — 满配 n_scans=50 单跑 70296 ms（本机单线程、固定种子，非跨机可比硬指标）",
+    "peak_memory": "PRODUCED — tracemalloc 峰值 1234.3 KiB，但**在缩减配置 n_scans=12 下测**：追踪本身有 3~5 倍开销（同期运行时间 30500 ms），与 runtime_ms 项不同配置，不可并列比较",
+    "failure_rate": "PRODUCED — 满配 6 个种子，判据 ate_m_per_100m > 20.0（预声明），失败 1 次 → 0.1667。两点必须同时看：(1) n=6 的二项置信区间很宽，只能说单一种子基线不具代表性，不是产品失效率；(2) 默认种子 SEED=20261222 的 3.98 m/100m 是这些种子里**最好**的一个（种子分布 5.12, 6.20, 6.39, 16.53, 17.89, 34.89），所以已发布的基线偏乐观。"
   },
   "fusion_baselines": {
     "$note": "§5.1 第 3 条要求 GNSS/IMU/轮速/LiDAR 融合对照。",

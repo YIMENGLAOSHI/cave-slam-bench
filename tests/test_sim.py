@@ -1,5 +1,6 @@
 # -*- coding: utf-8 -*-
 """cave-slam-bench 单元测试（零依赖，python -m unittest discover tests）。"""
+import io
 import json
 import math
 import os
@@ -71,7 +72,8 @@ class TestResults(unittest.TestCase):
     def test_slam_results_file(self):
         path = os.path.join(ROOT, 'docs', 'slam_results.json')
         self.assertTrue(os.path.isfile(path), '先运行 python tools/slam_bench.py')
-        d = json.load(open(path, encoding='utf-8'))
+        with io.open(path, encoding='utf-8') as fh:
+            d = json.load(fh)
         self.assertEqual(len(d['rows']), 4)
         # 负对照必须成立（基准有效性）
         self.assertTrue(d['negative_control_C1_degenerate_corridor'])

@@ -7,6 +7,7 @@
   - J1 不过仍报 ok → test_failed_prereg_degrades_health 挂
   - 丢掉坐标系/时钟域 → test_frame_and_clock_mandatory 挂
 """
+import io
 import os
 import unittest
 
@@ -70,7 +71,8 @@ class TestExport(unittest.TestCase):
     def test_no_cross_repo_import_path_dependency(self):
         """耦合只允许走契约名/版本，不得出现对方仓的模块路径。"""
         here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-        src = open(os.path.join(here, "vehicleir_export.py"), encoding="utf-8").read()
+        with io.open(os.path.join(here, "vehicleir_export.py"), encoding="utf-8") as fh:
+            src = fh.read()
         for forbidden in ("from kernel", "import kernel", "vehicle-universal-ir/kernel"):
             self.assertNotIn(forbidden, src)
 

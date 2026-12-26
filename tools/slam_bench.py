@@ -397,8 +397,13 @@ def ptline_refine(src, dst, init=(0.0, 0.0, 0.0), iters=4, normals=None):
     return tx, ty, tyaw
 
 
-def run_slam(featured=True, rotate=True, n_scans=N_SCANS, step=STEP_M, seed=SEED):
-    """单次基准运行。返回指标 dict。"""
+def run_slam(featured=True, rotate=True, n_scans=N_SCANS, step=STEP_M, seed=SEED,
+             return_poses=False):
+    """单次基准运行。返回指标 dict。
+
+    `return_poses=True` 时额外带上 gt/est 位姿序列，供 RPE 与重定位实验使用。
+    默认 False——既有调用方与已发布结果 JSON 的形状完全不变（加参数不等于改基线）。
+    """
     rng = random.Random(seed)
     segs = corridor_segments(featured)
     # 真值轨迹：非匀速（步长 1.4–2.6 m，加减速）+ yaw 摆动。
@@ -498,7 +503,7 @@ def run_slam(featured=True, rotate=True, n_scans=N_SCANS, step=STEP_M, seed=SEED
         covered += ok
     completeness = covered / len(samples)
 
-    return {
+    out = {
         "featured": featured,
         "rotate": rotate,
         "n_scans": n_scans,
@@ -511,6 +516,10 @@ def run_slam(featured=True, rotate=True, n_scans=N_SCANS, step=STEP_M, seed=SEED
         "j1_pass": ate_per_100 < J1_ATE_M_PER_100M,
         "j2_pass": completeness >= J2_COMPLETENESS,
     }
+    if return_poses:
+        out["gt_poses"] = gt_poses
+        out["est_poses"] = est_poses
+    return out
 
 
 def selftest():
